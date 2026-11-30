@@ -1,0 +1,273 @@
+/* style.css - all the styling for the website.
+   Every page uses this one file (it is linked in base.html). */
+
+/* Colour variables. Change a colour here and it changes everywhere. */
+:root {
+    --water:#012334; /* dark blue: links and buttons */
+    --deep:#08324e; /* header background and headings */
+    --leaf:#1cc024; /* green numbers on the summary cards */
+    --light:#f9fbfb; /* table header background */
+    --line:#d5e5e2 /* borders and dividing lines */
+}
+
+/* Include padding and borders in each element's width, so sizes are easier to control. */
+* {
+    box-sizing:border-box
+}
+
+/* Default text, font and page background colour. */
+body {
+    margin:0;
+    color:#042731;
+    font:16px/1.55 Arial,sans-serif;
+    background:#29c9e5
+}
+
+/* Link colour. */
+a {
+    color:var(--water)
+}
+
+/* Top bar. The padding lines its content up with the 1100px page width. */
+header {
+    background:var(--deep);
+    color:white;
+    padding:1rem max(1rem,calc((100% - 1100px)/2))
+}
+
+/* Site name in the header. */
+header strong {
+    font-size:1.25rem
+}
+
+/* Menu links in a row. They wrap onto a new line on small screens. */
+nav {
+    display:flex;
+    gap:1.2rem;
+    flex-wrap:wrap;
+    margin-top:.5rem
+}
+
+/* White menu links with no underline. */
+nav a {
+    color:white;
+    text-decoration:none
+}
+
+/* Underline the link for the page you are on. */
+nav a[aria-current] {
+    text-decoration:underline;
+    text-decoration-thickness:3px;
+    text-decoration-color:#034e7d
+}
+
+/* Main content: centred, and no wider than 1100px. */
+main {
+    max-width:1100px;
+    margin:2rem auto;
+    padding:0 1rem;
+    min-height:65vh
+}
+
+/* Footer at the bottom of every page. */
+footer {
+    padding:1.5rem;
+    text-align:center;
+    border-top:1px solid var(--line)
+}
+
+/* Headings. */
+h1,h2 {
+    line-height:1.2;
+    color:var(--deep)
+}
+
+h1 {
+    font-size:2rem
+}
+
+h2 {
+    font-size:1.3rem
+}
+
+/* Keep the home page intro to a comfortable reading width. */
+.intro {
+    max-width:750px
+}
+
+/* Same look for real buttons and for links styled as buttons. */
+.button,button {
+    display:inline-block;
+    background:var(--water);
+    color:white;
+    border:0;
+    border-radius:5px;
+    padding:.65rem 1rem;
+    text-decoration:none;
+    cursor:pointer
+}
+
+/* Orange outline when using the keyboard (Tab key), so you can see where you are. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+    outline:3px solid #d08c28;
+    outline-offset:2px
+}
+
+/* White box with rounded corners, used for most sections. */
+.panel {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:1.1rem;
+    margin:1rem 0
+}
+
+/* The four summary cards side by side. */
+.cards {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1rem
+}
+
+/* No extra space around each card (the grid gap spaces them out). */
+.cards .panel {
+    margin:0
+}
+
+/* The big green number on each card. */
+.cards strong {
+    font-size:1.65rem;
+    display:block;
+    color:var(--leaf)
+}
+
+/* Filter dropdowns side by side, wrapping when there is no room. */
+.filters {
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+    align-items:end
+}
+
+/* Put each filter's name above its dropdown. */
+.filters label {
+    display:flex;
+    flex-direction:column;
+    gap:.3rem;
+    font-weight:bold
+}
+
+/* Dropdowns and the search box. */
+select,input {
+    font:inherit;
+    padding:.5rem;
+    border:1px solid #92ada7;
+    border-radius:4px;
+    max-width:100%
+}
+
+/* Charts in two columns. */
+.charts {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem
+}
+
+/* Make a chart (the histogram) stretch across both columns. */
+.wide {
+    grid-column:1/-1
+}
+
+/* Give every chart box the same minimum height. */
+.chart {
+    min-height:330px
+}
+
+/* Charts grow and shrink with their box. */
+.chart svg {
+    width:100%;
+    height:auto
+}
+
+/* Smaller grey text for notes. */
+.muted {
+    color:#51696c;
+    font-size:.9rem
+}
+
+/* Green highlighted message box. Not used on any page at the moment. */
+.notice {
+    background:#e6f4ed;
+    border-left:4px solid var(--leaf);
+    padding:.8rem
+}
+
+/* Survey Sites table. */
+table {
+    width:100%;
+    border-collapse:collapse;
+    background:white
+}
+
+/* Table cells. */
+th,td {
+    padding:.6rem;
+    border-bottom:1px solid var(--line);
+    text-align:left
+}
+
+/* Table header row. */
+th {
+    background:var(--light)
+}
+
+/* Lets the table scroll sideways on small screens instead of breaking the layout. */
+.table-wrap {
+    overflow-x:auto
+}
+
+/* Hover tooltip box. Not used on any page at the moment. */
+.tooltip {
+    position:absolute;
+    pointer-events:none;
+    background:#123a4b;
+    color:white;
+    padding:.3rem .5rem;
+    border-radius:4px;
+    font-size:.85rem;
+    display:none
+}
+
+/* Red text for error messages. Not used on any page at the moment. */
+.error {
+    color:#8c2424
+}
+
+/* Text inside the D3 charts. */
+svg text {
+    font-family:Arial,sans-serif;
+    fill:#19333b;
+    font-size:12px
+}
+
+/* Small screens (720px wide or less): two cards per row, charts stacked, smaller title. */
+@media(max-width:720px) {
+    .cards {
+    grid-template-columns:repeat(2,1fr)
+}
+
+.charts {
+    grid-template-columns:1fr
+}
+
+.wide {
+    grid-column:auto
+}
+
+h1 {
+    font-size:1.65rem
+}
+
+}
+
+

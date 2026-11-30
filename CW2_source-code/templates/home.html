@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{# home.html - the landing page: a short intro and a link to the dashboard. #}
+{% block content %}
+<h1>Explore freshwater fish surveys</h1>
+<p class="intro">Find out which freshwater fish were recorded at the supplied monitoring sites in England. Explore species, survey years and measured fish lengths without opening the original CSV files.</p>
+<p>
+{# url_for builds the link to the dashboard route in app.py. #}
+<a class="button" href="{{ url_for('dashboard') }}">Explore the dashboard</a>
+</p>
+<div class="panel">
+<h2>What can you explore?</h2>
+<p>Recorded catches by species, survey-year patterns, survey sites and individual fish lengths.</p>
+<p class="muted">The extracts are a small sample of survey records. Catch totals do not measure fish population size.</p>
+</div>
+{% endblock %}

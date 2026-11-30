@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{# dashboard.html - the filters, summary cards and charts.
+   The page starts mostly empty. dashboard.js fills the dropdowns and
+   draws the charts using data from the /api/... routes in app.py. #}
+{% block content %}
+<h1>Fish survey dashboard</h1>
+<p>Explore the supplied fish records using the filters below.</p>
+{# Filter dropdowns. Each one starts with an "All" or "Any" option (empty = no filter).
+   The ids must match filterIds in dashboard.js. #}
+<div class="panel filters">
+<label>Species<select id="species">
+<option value="">All species</option>
+</select>
+</label>
+<label>Region<select id="region">
+<option value="">All regions</option>
+</select>
+</label>
+<label>From year<select id="start">
+<option value="">Any year</option>
+</select>
+</label>
+<label>To year<select id="end">
+<option value="">Any year</option>
+</select>
+</label>
+<label>Site<select id="site">
+<option value="">All sites</option>
+</select>
+</label>
+<button type="button" id="reset">Reset filters</button>
+</div>
+{# Loading, done and error messages. aria-live makes screen readers read them out. #}
+<p id="status" role="status" aria-live="polite">
+</p>
+{# Summary cards, filled in by summaryCards() in dashboard.js. #}
+<div class="cards" id="cards">
+<div class="panel">Loading summary…</div>
+</div>
+{# Empty boxes where D3 draws each chart. #}
+<div class="charts">
+<section class="panel chart">
+<h2>Recorded fish by species</h2>
+<div id="speciesChart">
+</div>
+</section>
+<section class="panel chart">
+<h2>Recorded catches by survey year</h2>
+<div id="yearChart">
+</div>
+</section>
+<section class="panel chart wide">
+<h2>Measured fish lengths (mm)</h2>
+<div id="lengthChart">
+</div>
+</section>
+</div>
+<p class="muted">Survey coverage and methods vary. Yearly catch totals are not a direct population trend. Lengths are measured individuals only.</p>
+{% endblock %}
+{% block scripts %}
+{# Load the D3 chart library first (this needs internet), then our own script. #}
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js">
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}">
+</script>
+{% endblock %}

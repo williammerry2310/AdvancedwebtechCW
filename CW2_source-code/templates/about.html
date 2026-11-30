@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{# about.html - explains where the data comes from, how the numbers are
+   worked out, and what the data cannot tell you. This page is plain text only. #}
+{% block content %}
+<h1>About the data</h1>
+<p>This prototype uses three supplied Environment Agency National Fish Populations Database (NFPD) extracts: Sites, Counts and Individual Lengths.</p>
+<div class="panel">
+<h2>Important limits</h2>
+<p>Recorded catches are not population estimates. Survey methods and survey effort may vary between places and years. A fish length chart only represents fish with an individual length measurement.</p>
+<p>Missing survey years are not treated as zero catches. The source files are preserved in the project data folder.</p>
+</div>
+<div class="panel">
+<h2>How the figures are calculated</h2>
+<p>Sites contains monitoring locations identified by SITE_ID. Counts contains survey and species records, including SPECIES_ID, SURVEY_ID, EVENT_DATE_YEAR and ALL_RUNS. Individual Lengths contains individual FISH_LENGTH measurements in millimetres.</p>
+<p>The species and yearly charts sum ALL_RUNS from Counts. The summary counts distinct species, survey IDs and sites in the selected count records. The length histogram uses positive FISH_LENGTH values from Individual Lengths separately, to avoid duplicating measurements when joining tables.</p>
+<p>The charts describe the supplied England survey extracts, not all freshwater fish or all English rivers. Missing length measurements are excluded from the histogram, and a year with no records is not assumed to have zero catches.</p>
+</div>
+<p>Source: Environment Agency (2022), <em>Freshwater fish surveys (NFPD): Dataset Documentation</em>, supplied with the coursework.</p>
+{% endblock %}

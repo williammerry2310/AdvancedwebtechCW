@@ -1,0 +1,38 @@
+{# base.html - the shared layout for every page.
+   Other templates "extend" this file and fill in the content block.
+   title is sent in from app.py for each page. #}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{# Makes the page fit phone screens. #}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>
+{{ title }} | Freshwater Fish Discovery England</title>
+{# url_for finds the CSS file in the static folder. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+<strong>Freshwater Fish Discovery England</strong>
+<nav aria-label="Main navigation">
+{# Build the menu links. Each pair is (route function in app.py, link text).
+   aria-current marks the page you are on, for styling and screen readers. #}
+{% for endpoint,label in [('home','Home'),('dashboard','Dashboard'),('sites','Survey Sites'),('about','About the Data')] %}
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>
+{{ label }}
+</a>
+{% endfor %}
+</nav>
+</header>
+<main>
+{# Each page puts its own content here. #}
+{% block content %}
+{% endblock %}
+</main>
+<footer>Environment Agency freshwater fish survey extracts · Coursework prototype</footer>
+{# Pages that need JavaScript add their script tags here. #}
+{% block scripts %}
+{% endblock %}
+</body>
+</html>

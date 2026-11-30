@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{# sites.html - a searchable table of every survey site.
+   The list of sites comes from the sites() function in app.py. #}
+{% block content %}
+<h1>Survey Sites</h1>
+<p>Search the monitoring sites included in the supplied extract.</p>
+{# Search box. sites.js hides the rows that do not match. #}
+<label for="siteSearch">Search site or region</label> <input id="siteSearch" type="search" placeholder="e.g. North West">
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Region</th>
+<th>Area</th>
+<th>Surveys (source)</th>
+<th>Dashboard</th>
+</tr>
+</thead>
+<tbody id="siteRows">
+{# One table row per site. 'or' shows a fallback when a value is empty. #}
+{% for s in sites %}
+<tr>
+<td>
+{{ s['SITE_NAME'] }}
+</td>
+<td>
+{{ s['REGION'] or 'Not specified' }}
+</td>
+<td>
+{{ s['AREA'] or 'Not specified' }}
+</td>
+<td>
+{{ s['N_SURVEYS'] or '—' }}
+</td>
+<td>
+{# Opens the dashboard already filtered to this site, e.g. /dashboard?site=123 #}
+<a href="{{ url_for('dashboard', site=s['SITE_ID']) }}">View</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{# sites.js writes "X sites shown" here. #}
+<p class="muted" id="siteMessage">
+</p>
+{% endblock %}
+{# Load the search script for this page. #}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sites.js') }}"></script>
+{% endblock %}
